@@ -1,0 +1,5 @@
+relationship 4768657f-0161-48fd-b978-b170b1430cb9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: pizza_sales.order_date
+	toColumn: LocalDateTable_e25fe483-3933-4785-a8bb-aa58394a70b8.Date
+

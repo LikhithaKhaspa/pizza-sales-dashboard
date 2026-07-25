@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "delivery-man6372045457624145.png",
+          "path": "delivery-man6372045457624145.png",
+          "type": "Image"
+        },
+        {
+          "name": "down-arrow6002348392784992.png",
+          "path": "down-arrow6002348392784992.png",
+          "type": "Image"
+        },
+        {
+          "name": "down-arrow936590540158503.png",
+          "path": "down-arrow936590540158503.png",
+          "type": "Image"
+        },
+        {
+          "name": "home7123924005390346.png",
+          "path": "home7123924005390346.png",
+          "type": "Image"
+        },
+        {
+          "name": "home8287826977909014.png",
+          "path": "home8287826977909014.png",
+          "type": "Image"
+        },
+        {
+          "name": "monitor5412847796902172.png",
+          "path": "monitor5412847796902172.png",
+          "type": "Image"
+        },
+        {
+          "name": "order-delivery6637494609601639.png",
+          "path": "order-delivery6637494609601639.png",
+          "type": "Image"
+        },
+        {
+          "name": "pizza-slice7204448576915352.png",
+          "path": "pizza-slice7204448576915352.png",
+          "type": "Image"
+        },
+        {
+          "name": "profit-growth7257958555276591.png",
+          "path": "profit-growth7257958555276591.png",
+          "type": "Image"
+        },
+        {
+          "name": "star4178024121643369.png",
+          "path": "star4178024121643369.png",
+          "type": "Image"
+        },
+        {
+          "name": "star5466352795946232.png",
+          "path": "star5466352795946232.png",
+          "type": "Image"
+        },
+        {
+          "name": "test6212762048721109.png",
+          "path": "test6212762048721109.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": false,
+    "useDefaultAggregateDisplayName": true,
+    "queryLimitOption": "None",
+    "customMemoryLimit": "1048576",
+    "customTimeoutLimit": "225"
+  }
+}

@@ -1,0 +1,217 @@
+table pizza_sales
+	lineageTag: 852fc2e7-d7e3-4b4e-b2c9-919e3e3e8b71
+
+	measure 'Total Revenue' = SUM(pizza_sales[total_price])
+		lineageTag: c19d7c81-a4c6-4a05-adb9-ab6710f8bebe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = DISTINCTCOUNT(pizza_sales[order_id])
+		formatString: 0
+		lineageTag: 502d9bf7-9a7a-47fc-9486-ebb577608621
+
+	measure 'Avg Order Value' = [Total Revenue]/ [Total Orders]
+		lineageTag: 4608382e-e97a-46f3-ba22-c28073f64720
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Pizzas Sold' = SUM(pizza_sales[quantity])
+		formatString: 0
+		lineageTag: f150e83e-1546-4145-8c5c-786cd67581fd
+
+	measure 'Avg Pizzas Per Order' = [Total Pizzas Sold] / [Total Orders]
+		lineageTag: db1088ed-4e2a-45ec-9168-c7105022f5f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pizza_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d9b0e72f-bc9f-4c78-9de2-6733158c0023
+		summarizeBy: sum
+		sourceColumn: pizza_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b6f00c0-da37-433a-b829-f24e580abec7
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pizza_name_id
+		dataType: string
+		lineageTag: 626cbce0-cb5b-4a3c-82cc-87f41a3890e5
+		summarizeBy: none
+		sourceColumn: pizza_name_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: bfa7a235-e9f1-4c1b-85cd-65cc0da3d483
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 65948d8a-6fa2-4a87-b659-608c709ca7ff
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: 4768657f-0161-48fd-b978-b170b1430cb9
+			defaultHierarchy: LocalDateTable_e25fe483-3933-4785-a8bb-aa58394a70b8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: f38c1643-d415-4c0e-a467-26869872ecec
+		summarizeBy: none
+		sourceColumn: order_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column unit_price
+		dataType: double
+		lineageTag: 6363eb4e-68b1-4e13-b1f3-7e5c1d58684b
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_price
+		dataType: double
+		lineageTag: 9fbf0de1-1093-4b31-a037-c4299f1a6440
+		summarizeBy: sum
+		sourceColumn: total_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pizza_size
+		dataType: string
+		lineageTag: 7c3f2041-7d0a-43f8-9a3a-775eb406850e
+		summarizeBy: none
+		sourceColumn: pizza_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column pizza_category
+		dataType: string
+		lineageTag: f6d1aad5-9f8b-4307-ae64-802ea5a9479f
+		summarizeBy: none
+		sourceColumn: pizza_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column pizza_ingredients
+		dataType: string
+		lineageTag: ce51bf73-3d53-49ee-95c8-dcd4c9a22332
+		summarizeBy: none
+		sourceColumn: pizza_ingredients
+
+		annotation SummarizationSetBy = Automatic
+
+	column pizza_name
+		dataType: string
+		lineageTag: 93766298-1778-4db2-8b41-604a92a8cb34
+		summarizeBy: none
+		sourceColumn: pizza_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Name'
+		dataType: string
+		lineageTag: 5432d9a9-42c1-4ee3-afa1-4784d8122a1a
+		summarizeBy: none
+		sourceColumn: Day Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Day' = UPPER(LEFT(pizza_sales[Day Name], 3))
+		lineageTag: a4b3e6e8-1d81-4388-940c-f6a76707557e
+		summarizeBy: none
+		sortByColumn: 'Day Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Number'
+		dataType: string
+		lineageTag: 3f2bb0d6-8c66-4dc1-bc23-fd9078fd5efe
+		summarizeBy: none
+		sourceColumn: Day Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: 1bde35c8-a3f8-4209-a034-0b30a90a2acb
+		summarizeBy: none
+		sourceColumn: Month Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b3ce3a8-f260-4269-89f0-c26aa4e271ee
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Month' = UPPER(LEFT(pizza_sales[Month Name], 3))
+		lineageTag: 0477a943-8e53-4df7-a2ac-f51f59b2ee81
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pizza_sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost\SQLEXPRESS", "Pizza DB"),
+				    dbo_pizza_sales = Source{[Schema="dbo",Item="pizza_sales"]}[Data],
+				    #"Replaced Value" = Table.ReplaceValue(dbo_pizza_sales,"M","Medium",Replacer.ReplaceText,{"pizza_size"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","S","Regular",Replacer.ReplaceText,{"pizza_size"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","L","Large",Replacer.ReplaceText,{"pizza_size"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","XLarge","X-Large",Replacer.ReplaceText,{"pizza_size"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","ReguLargear","Regular",Replacer.ReplaceText,{"pizza_size"}),
+				    #"Inserted Day Name" = Table.AddColumn(#"Replaced Value4", "Day Name", each Date.DayOfWeekName([order_date]), type text),
+				    #"Added Conditional Column" = Table.AddColumn(#"Inserted Day Name", "Day Number", each if [Day Name] = "Sunday" then 1 else if [Day Name] = "Monday" then 2 else if [Day Name] = "Tuesday" then 3 else if [Day Name] = "Wednesday" then 4 else if [Day Name] = "Thursday" then 5 else if [Day Name] = "Friday" then 6 else if [Day Name] = "Saturday" then 7 else null),
+				    #"Filtered Rows" = Table.SelectRows(#"Added Conditional Column", each true),
+				    #"Inserted Month Name" = Table.AddColumn(#"Filtered Rows", "Month Name", each Date.MonthName([order_date]), type text),
+				    #"Inserted Month" = Table.AddColumn(#"Inserted Month Name", "Month", each Date.Month([order_date]), Int64.Type),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Month",{{"Month", "Month Number"}}),
+				    #"Inserted Day" = Table.AddColumn(#"Renamed Columns", "Day", each Date.Day([order_date]), Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Inserted Day",{"Day"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
